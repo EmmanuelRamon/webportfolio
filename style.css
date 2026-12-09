@@ -355,6 +355,39 @@ nav {
     opacity: 0.12;
 }
 
+.availability-badge {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: -16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    width: max-content;
+    max-width: calc(100% - 24px);
+    transform: translateX(-50%);
+    padding: 10px 16px;
+    border: 1px solid rgba(167, 243, 208, 0.32);
+    border-radius: 999px;
+    background: #10251f;
+    color: #ecfdf5;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+.availability-dot {
+    width: 9px;
+    height: 9px;
+    flex: 0 0 9px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.14);
+}
+
 .hero-text-overlay {
     grid-column: 1;
     grid-row: 1;
