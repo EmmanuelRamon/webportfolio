@@ -1545,9 +1545,12 @@ body.light-mode .skill-category h3 i {
     .cert-summary {
         align-items: flex-start;
         flex-direction: column;
+        gap: 16px;
+        margin: 0 0 20px;
     }
 
     .cert-filters {
+        width: 100%;
         justify-content: flex-start;
     }
 }
@@ -1880,6 +1883,10 @@ footer {
 }
 
 @media (max-width: 600px) {
+    .container {
+        padding: 0 16px;
+    }
+
     .nav-container {
         padding: 0 16px;
     }
@@ -1899,10 +1906,51 @@ footer {
 
     .cert-list {
         grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .cert-summary {
+        margin: 0 0 18px;
+        gap: 14px;
+    }
+
+    .cert-total {
+        min-width: 0;
+    }
+
+    .cert-total strong {
+        font-size: 2rem;
+    }
+
+    .cert-filters {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .cert-filter {
+        min-height: 42px;
+        padding: 8px 10px;
+        white-space: nowrap;
+        text-align: left;
+    }
+
+    .cert-filter span {
+        float: right;
+        margin: 2px 0 0 4px;
+    }
+
+    .cert-list li {
+        padding: 10px;
+        transform: none;
+    }
+
+    .cert-category {
+        margin-bottom: 7px;
     }
 
     .section {
-        padding: 70px 0;
+        padding: 56px 0;
     }
 
     .hero {
@@ -2077,6 +2125,20 @@ footer {
 }
 
 @media (max-width: 380px) {
+    .cert-filters {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cert-filter {
+        text-align: center;
+    }
+
+    .cert-filter span {
+        float: none;
+        margin-left: 6px;
+        vertical-align: middle;
+    }
+
     .contact-wrapper {
         padding: 16px;
     }
