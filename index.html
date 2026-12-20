@@ -360,13 +360,16 @@
                     <strong id="certTotal">16</strong>
                     <span>Total Certifications</span>
                 </div>
-                <div class="cert-filters" role="group" aria-label="Filter certifications by category">
-                    <button class="cert-filter active" type="button" data-filter="all" aria-pressed="true">All <span>16</span></button>
-                    <button class="cert-filter" type="button" data-filter="cybersecurity" aria-pressed="false">Cybersecurity <span>9</span></button>
-                    <button class="cert-filter" type="button" data-filter="networking" aria-pressed="false">Networking <span>2</span></button>
-                    <button class="cert-filter" type="button" data-filter="it-support" aria-pressed="false">IT Support <span>3</span></button>
-                    <button class="cert-filter" type="button" data-filter="systems" aria-pressed="false">Systems <span>2</span></button>
-                    <button class="cert-filter" type="button" data-filter="professional" aria-pressed="false">Professional <span>3</span></button>
+                <div class="cert-category-filter">
+                    <label for="certCategoryFilter">Show category</label>
+                    <select id="certCategoryFilter">
+                        <option value="all">All categories (16)</option>
+                        <option value="cybersecurity">Cybersecurity (9)</option>
+                        <option value="networking">Networking (2)</option>
+                        <option value="it-support">IT Support (3)</option>
+                        <option value="systems">Systems (2)</option>
+                        <option value="professional">Professional (3)</option>
+                    </select>
                 </div>
             </div>
             <ul class="cert-list">

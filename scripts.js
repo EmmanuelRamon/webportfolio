@@ -179,22 +179,14 @@ certLightbox?.addEventListener('click', (event) => {
 });
 
 const certItems = [...document.querySelectorAll('.cert-list li')];
-const certFilters = document.querySelectorAll('.cert-filter');
-certFilters.forEach((filterButton) => {
-    filterButton.addEventListener('click', () => {
-        const filter = filterButton.dataset.filter;
+const certCategoryFilter = document.getElementById('certCategoryFilter');
+certCategoryFilter?.addEventListener('change', () => {
+    const selectedCategory = certCategoryFilter.value;
 
-        certFilters.forEach((button) => {
-            const isActive = button === filterButton;
-            button.classList.toggle('active', isActive);
-            button.setAttribute('aria-pressed', String(isActive));
-        });
-
-        certItems.forEach((item) => {
-            const matches = filter === 'all'
-                || item.dataset.category?.split(' ').includes(filter);
-            item.classList.toggle('is-filtered', !matches);
-        });
+    certItems.forEach((item) => {
+        const matches = selectedCategory === 'all'
+            || item.dataset.category?.split(' ').includes(selectedCategory);
+        item.classList.toggle('is-filtered', !matches);
     });
 });
 
