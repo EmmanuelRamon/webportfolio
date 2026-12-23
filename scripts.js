@@ -39,6 +39,19 @@ if (hamburger && navLinks) {
         setNavigationOpen(hamburger.getAttribute('aria-expanded') !== 'true');
     });
 
+    document.addEventListener('click', (event) => {
+        if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) {
+            setNavigationOpen(false);
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && hamburger.getAttribute('aria-expanded') === 'true') {
+            setNavigationOpen(false);
+            hamburger.focus();
+        }
+    });
+
     document.querySelectorAll('.nav-links a').forEach(link => {
         link.addEventListener('click', () => {
             setNavigationOpen(false);
@@ -62,6 +75,7 @@ const applyTheme = (theme) => {
 
     if (themeToggle) {
         themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+        themeToggle.setAttribute('aria-pressed', String(isLight));
     }
 
     localStorage.setItem('theme', theme);
@@ -85,9 +99,7 @@ const previousProject = document.querySelector('.carousel-prev');
 const nextProject = document.querySelector('.carousel-next');
 const carouselStatus = document.querySelector('.carousel-status');
 const projectCarousel = document.querySelector('.project-carousel');
-const carouselInterval = 3000;
 let activeProjectIndex = 0;
-let carouselTimer;
 
 const showProject = (index) => {
     activeProjectIndex = (index + projectCards.length) % projectCards.length;
@@ -96,6 +108,8 @@ const showProject = (index) => {
         card.classList.toggle('is-active', cardIndex === activeProjectIndex);
         card.classList.toggle('is-prev', cardIndex === (activeProjectIndex - 1 + projectCards.length) % projectCards.length);
         card.classList.toggle('is-next', cardIndex === (activeProjectIndex + 1) % projectCards.length);
+        const title = card.querySelector('h3')?.textContent.trim();
+        card.setAttribute('aria-label', `Project ${cardIndex + 1} of ${projectCards.length}${title ? `: ${title}` : ''}`);
     });
 
     if (carouselStatus) {
@@ -109,23 +123,21 @@ if (projectCards.length) {
     previousProject?.addEventListener('click', () => showProject(activeProjectIndex - 1));
     nextProject?.addEventListener('click', () => showProject(activeProjectIndex + 1));
 
-    const startCarousel = () => {
-        clearInterval(carouselTimer);
-        carouselTimer = setInterval(() => showProject(activeProjectIndex + 1), carouselInterval);
-    };
+    let touchStartX = 0;
+    let touchStartY = 0;
 
-    const pauseCarousel = () => clearInterval(carouselTimer);
+    projectCarousel?.addEventListener('touchstart', (event) => {
+        touchStartX = event.changedTouches[0].clientX;
+        touchStartY = event.changedTouches[0].clientY;
+    }, { passive: true });
 
-    projectCarousel?.addEventListener('mouseenter', pauseCarousel);
-    projectCarousel?.addEventListener('mouseleave', startCarousel);
-    projectCarousel?.addEventListener('focusin', pauseCarousel);
-    projectCarousel?.addEventListener('focusout', (event) => {
-        if (!projectCarousel.contains(event.relatedTarget)) {
-            startCarousel();
+    projectCarousel?.addEventListener('touchend', (event) => {
+        const deltaX = event.changedTouches[0].clientX - touchStartX;
+        const deltaY = event.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY)) {
+            showProject(activeProjectIndex + (deltaX < 0 ? 1 : -1));
         }
-    });
-
-    startCarousel();
+    }, { passive: true });
 }
 
 document.querySelectorAll('.cert-image img').forEach((image) => {
@@ -208,44 +220,6 @@ if ('IntersectionObserver' in window && revealItems.length) {
     });
 } else {
     revealItems.forEach((item) => item.classList.add('is-visible'));
-}
-
-// Reveal experience bullets word by word, like a lyrics-style reading effect
-const lyricLines = document.querySelectorAll('.timeline-content li');
-const lyricWordDelay = 140;
-lyricLines.forEach((line) => {
-    const words = line.textContent.trim().split(/\s+/);
-    line.innerHTML = words.map((word, index) => `<span class="lyric-word">${word}</span>${index < words.length - 1 ? ' ' : ''}`).join('');
-    line.classList.add('lyric-line');
-});
-
-const readLyricLine = (line) => {
-    line.classList.add('is-reading');
-    const words = line.querySelectorAll('.lyric-word');
-    words.forEach((word, index) => {
-        window.setTimeout(() => {
-            word.classList.add('is-visible');
-            word.classList.add('is-current');
-            if (index > 0) {
-                words[index - 1].classList.remove('is-current');
-            }
-        }, index * lyricWordDelay);
-    });
-};
-
-if ('IntersectionObserver' in window && lyricLines.length) {
-    const lyricObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                readLyricLine(entry.target);
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.35 });
-
-    lyricLines.forEach((line) => lyricObserver.observe(line));
-} else {
-    lyricLines.forEach((line) => line.querySelectorAll('.lyric-word').forEach((word) => word.classList.add('is-visible')));
 }
 
 const copyEmailButton = document.querySelector('.copy-email');

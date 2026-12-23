@@ -10,13 +10,14 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
     <!-- Header & Navigation -->
     <header id="header">
         <div class="container nav-container">
             <a href="#" class="logo">ER<span>.dev</span></a>
-            <nav>
+            <nav aria-label="Main navigation">
                 <ul class="nav-links" id="navLinks">
                     <li><a href="#about">About</a></li>
                     <li><a href="#skills">Skills</a></li>
@@ -27,7 +28,7 @@
                     <li><a href="#contact">Contact</a></li>
                 </ul>
                 <a href="#contact" class="hire-btn">Hire Me</a>
-                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
                     <i class="fas fa-moon"></i>
                 </button>
                 <button class="hamburger" id="hamburger" type="button" aria-label="Open navigation menu" aria-controls="navLinks" aria-expanded="false">
@@ -38,6 +39,7 @@
     </header>
 
     <!-- Hero Section with Sliding Background Text -->
+    <main id="main-content" tabindex="-1">
     <section id="hero" class="hero">
         <!-- Sliding Marquee Background Text -->
         <div class="marquee-bg">
@@ -76,9 +78,9 @@
                         </a>
                     </div>
                     <div class="social-icons">
-                        <a href="https://linkedin.com/in/ramon-emmanuel-s-602336380" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="https://github.com/EmmanuelRamon" target="_blank"><i class="fab fa-github"></i></a>
-                        <a href="mailto:emmanuelramon100803@gmail.com"><i class="fas fa-envelope"></i></a>
+                        <a href="https://linkedin.com/in/ramon-emmanuel-s-602336380" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                        <a href="https://github.com/EmmanuelRamon" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><i class="fab fa-github" aria-hidden="true"></i></a>
+                        <a href="mailto:emmanuelramon100803@gmail.com" aria-label="Send an email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
                     </div>
                 </div>
             </div>
@@ -220,12 +222,12 @@
     <section id="projects" class="section bg-light">
         <div class="container">
             <h2 class="section-title">Project Experience</h2>
-            <div class="project-carousel" aria-label="Project experience carousel">
+            <div class="project-carousel" role="region" aria-label="Project experience" aria-roledescription="carousel">
                 <button class="carousel-control carousel-prev" type="button" aria-label="Show previous project">
                     <i class="fas fa-chevron-left"></i>
                 </button>
                 <div class="projects-grid project-track">
-                <div class="project-card">
+                <div class="project-card" role="group" aria-roledescription="slide">
                     <div class="project-preview">
                         <img src="PIYUKONEK.PNG" alt="PIYUKONEK student concern management platform preview">
                         <span><i class="fas fa-eye"></i> PIYUKONEK Platform Preview</span>
@@ -250,7 +252,7 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card" role="group" aria-roledescription="slide">
                     <div class="evo-preview" aria-hidden="true">
                         <img src="EVO.PNG" alt="EVO e-commerce platform preview">
                         <span><i class="fas fa-eye"></i> EVO Platform Preview</span>
@@ -275,7 +277,7 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card" role="group" aria-roledescription="slide">
                     <div class="project-preview tapsync-preview">
                         <img src="images/tapsync-preview.png" alt="TapSync PH mobile app welcome screen preview">
                         <span><i class="fas fa-eye"></i> TapSync PH App Preview</span>
@@ -303,7 +305,7 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card" role="group" aria-roledescription="slide">
                     <div class="project-header">
                         <i class="fas fa-desktop"></i>
                         <span class="project-tag">Desktop App</span>
@@ -326,7 +328,7 @@
                 <button class="carousel-control carousel-next" type="button" aria-label="Show next project">
                     <i class="fas fa-chevron-right"></i>
                 </button>
-                <div class="carousel-status" aria-live="polite">Project 1 of 3</div>
+                <div class="carousel-status" aria-live="polite" aria-atomic="true">Project 1 of 4</div>
             </div>
         </div>
     </section>
@@ -561,14 +563,15 @@
             </div>
         </div>
     </section>
+    </main>
 
     <!-- Footer -->
     <footer>
         <div class="container footer-content">
             <p>&copy; 2026 Emmanuel S. Ramon. All Rights Reserved.</p>
             <div class="social-icons">
-                <a href="https://linkedin.com/in/ramon-emmanuel-s-602336380" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-                <a href="https://github.com/EmmanuelRamon" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://linkedin.com/in/ramon-emmanuel-s-602336380" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                <a href="https://github.com/EmmanuelRamon" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><i class="fab fa-github" aria-hidden="true"></i></a>
             </div>
         </div>
     </footer>
